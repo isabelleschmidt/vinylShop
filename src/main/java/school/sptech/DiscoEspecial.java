@@ -51,4 +51,7 @@ public class DiscoEspecial extends Disco {
                 "\nnúmero da edição: " + numeroEdicao +
                 "\nconteúdo extra: " + conteudoExtra;
     }
+    public DiscoEspecial() {
+    }
+
 }
