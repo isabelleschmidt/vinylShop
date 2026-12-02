@@ -90,4 +90,6 @@ public class Disco {
                 "\nPreço da locação: R$ " + precoLocacao +
                 "\nDisponível: " + disponivel;
     }
+    public Disco() {
+    }
 }

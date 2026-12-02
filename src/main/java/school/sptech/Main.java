@@ -1,12 +1,17 @@
-
 package school.sptech;
+
+import java.util.List;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Menu menu = new Menu();
+        DiscoDAO discoDAO = new DiscoDAO();
 
-        menu.exibirMenu();
+        List<Disco> discos = discoDAO.listarDiscos();
+
+        for (Disco disco : discos) {
+            System.out.println(disco);
+        }
     }
 }
