@@ -49,5 +49,28 @@ public class DiscoDAO {
 
         return discos;
     }
+    public List<Disco> buscarPorTitulo(String titulo) {
 
+        String sql = "SELECT * FROM disco WHERE titulo LIKE ?";
+
+        List<Disco> discos = jdbcTemplate.query(
+                sql,
+                new BeanPropertyRowMapper<>(Disco.class),
+                "%" + titulo + "%"
+        );
+
+        return discos;
+    }
+    public List<Disco> buscarPorArtista(String artista) {
+
+        String sql = "SELECT * FROM disco WHERE artista LIKE ?";
+
+        List<Disco> discos = jdbcTemplate.query(
+                sql,
+                new BeanPropertyRowMapper<>(Disco.class),
+                "%" + artista + "%"
+        );
+
+        return discos;
+    }
 }
