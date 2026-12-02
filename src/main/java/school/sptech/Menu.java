@@ -2,6 +2,7 @@
 package school.sptech;
 
 import java.util.Scanner;
+import java.util.List;
 
 public class Menu {
 
@@ -10,78 +11,105 @@ public class Menu {
 
     public Menu() {
         this.leitor = new Scanner(System.in);
-        this.locadora = new Locadora("izzy's vinyl shop ");
+        this.locadora = new Locadora("Vinyl Shop");
     }
 
-    public void exibirMenu() {
+    public void iniciar() {
 
         Integer opcao = -1;
 
         while (opcao != 0) {
 
-            System.out.println("\n---- izzy's vinyl shop  \uD834\uDD1E ໋ ---");
-            System.out.println("1 - cadastrar disco");
-            System.out.println("2 - cadastrar disco especial");
-            System.out.println("3 - listar discos");
-            System.out.println("4 - buscar por título");
-            System.out.println("5 - buscar por artista");
-            System.out.println("6 - alugar disco");
-            System.out.println("7 - devolver disco");
-            System.out.println("0 - sair");
-            System.out.print("escolha uma opção: ");
+            System.out.println("""
+                    
+                    ================================
+                              VINYL SHOP
+                           Locadora de Discos
+                    ================================
+                    1 - Cadastrar disco comum
+                    2 - Cadastrar disco especial
+                    3 - Listar todos os discos
+                    4 - Buscar por título
+                    5 - Buscar por artista
+                    6 - Alugar disco
+                    7 - Devolver disco
+                    0 - Sair
+                    ================================
+                    """);
+
+            System.out.println("Escolha uma opção:");
 
             opcao = leitor.nextInt();
             leitor.nextLine();
 
-            if (opcao == 1) {
-                cadastrarDisco();
-            } else if (opcao == 2) {
-                cadastrarDiscoEspecial();
-            } else if (opcao == 3) {
-                locadora.listarDiscos();
-            } else if (opcao == 4) {
-                buscarPorTitulo();
-            } else if (opcao == 5) {
-                buscarPorArtista();
-            } else if (opcao == 6) {
-                alugarDisco();
-            } else if (opcao == 7) {
-                devolverDisco();
-            } else if (opcao == 0) {
-                System.out.println("encerrando o sistema...");
-            } else {
-                System.out.println("opção inválida!");
+            switch (opcao) {
+
+                case 1:
+                    cadastrarDisco();
+                    break;
+
+                case 2:
+                    cadastrarDiscoEspecial();
+                    break;
+
+                case 3:
+                    listarDiscos();
+                    break;
+
+                case 4:
+                    buscarPorTitulo();
+                    break;
+
+                case 5:
+                    buscarPorArtista();
+                    break;
+
+                case 6:
+                    alugarDisco();
+                    break;
+
+                case 7:
+                    devolverDisco();
+                    break;
+
+                case 0:
+                    System.out.println("Obrigada pela visita!");
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
             }
         }
+
+        leitor.close();
     }
 
     public void cadastrarDisco() {
 
-        System.out.println("\n=== CADASTRAR DISCO ===");
-
-        System.out.print("ID: ");
-        Integer id = leitor.nextInt();
-        leitor.nextLine();
-
-        System.out.print("Título: ");
+        System.out.println("Título:");
         String titulo = leitor.nextLine();
 
-        System.out.print("Artista: ");
+        System.out.println("Artista:");
         String artista = leitor.nextLine();
 
-        System.out.print("Gênero: ");
+        System.out.println("Gênero:");
         String genero = leitor.nextLine();
 
-        System.out.print("Ano: ");
+        System.out.println("Ano:");
         Integer ano = leitor.nextInt();
 
-        System.out.print("Preço da locação: ");
+        System.out.println("Preço da locação:");
         Double preco = leitor.nextDouble();
         leitor.nextLine();
 
         Disco disco = new Disco(
-                id, titulo, artista, genero,
-                ano, preco, true
+                null,
+                titulo,
+                artista,
+                genero,
+                ano,
+                preco,
+                true
         );
 
         locadora.cadastrarDisco(disco);
@@ -89,65 +117,138 @@ public class Menu {
 
     public void cadastrarDiscoEspecial() {
 
-        System.out.println("\n=== CADASTRAR DISCO ESPECIAL ===");
-
-        System.out.print("ID: ");
-        Integer id = leitor.nextInt();
-        leitor.nextLine();
-
-        System.out.print("Título: ");
+        System.out.println("Título:");
         String titulo = leitor.nextLine();
 
-        System.out.print("Artista: ");
+        System.out.println("Artista:");
         String artista = leitor.nextLine();
 
-        System.out.print("Gênero: ");
+        System.out.println("Gênero:");
         String genero = leitor.nextLine();
 
-        System.out.print("Ano: ");
+        System.out.println("Ano:");
         Integer ano = leitor.nextInt();
 
-        System.out.print("Preço da locação: ");
+        System.out.println("Preço da locação:");
         Double preco = leitor.nextDouble();
+        leitor.nextLine();
 
-        System.out.print("Edição limitada? (true/false): ");
-        Boolean edicaoLimitada = leitor.nextBoolean();
+        System.out.println("Edição limitada? (sim/não)");
+        String resposta = leitor.nextLine();
 
-        System.out.print("Número da edição: ");
+        Boolean edicaoLimitada =
+                resposta.equalsIgnoreCase("sim");
+
+        System.out.println("Número da edição:");
         Integer numeroEdicao = leitor.nextInt();
         leitor.nextLine();
 
-        System.out.print("Conteúdo extra: ");
+        System.out.println("Conteúdo extra:");
         String conteudoExtra = leitor.nextLine();
 
         DiscoEspecial disco = new DiscoEspecial(
-                id, titulo, artista, genero,
-                ano, preco, true, edicaoLimitada,
-                numeroEdicao, conteudoExtra
+                null,
+                titulo,
+                artista,
+                genero,
+                ano,
+                preco,
+                true,
+                edicaoLimitada,
+                numeroEdicao,
+                conteudoExtra
         );
 
         locadora.cadastrarDisco(disco);
     }
 
+    public void listarDiscos() {
+
+        List<Disco> discos = locadora.listarDiscos();
+
+        if (discos.isEmpty()) {
+
+            System.out.println("Nenhum disco cadastrado.");
+
+        } else {
+
+            for (Disco disco : discos) {
+                System.out.println(disco);
+            }
+        }
+    }
+
     public void buscarPorTitulo() {
 
-        System.out.print("Digite o título: ");
+        System.out.println("Digite o título:");
+
         String titulo = leitor.nextLine();
 
-        locadora.buscarPorTitulo(titulo);
+        List<Disco> discos =
+                locadora.buscarPorTitulo(titulo);
+
+        if (discos.isEmpty()) {
+
+            System.out.println("Nenhum disco encontrado.");
+
+        } else {
+
+            for (Disco disco : discos) {
+                System.out.println(disco);
+            }
+        }
     }
 
     public void buscarPorArtista() {
 
-        System.out.print("Digite o artista: ");
+        System.out.println("Digite o artista:");
+
         String artista = leitor.nextLine();
 
-        locadora.buscarPorArtista(artista);
+        List<Disco> discos =
+                locadora.buscarPorArtista(artista);
+
+        if (discos.isEmpty()) {
+
+            System.out.println("Nenhum disco encontrado.");
+
+        } else {
+
+            for (Disco disco : discos) {
+                System.out.println(disco);
+            }
+        }
     }
 
     public void alugarDisco() {
 
-        System.out.print("Digite o ID do disco: ");
+        System.out.println("DISCOS DISPONÍVEIS");
+
+        List<Disco> discos = locadora.listarDiscos();
+
+        Boolean encontrou = false;
+
+        for (Disco disco : discos) {
+
+            if (disco.getDisponivel()) {
+
+                System.out.println(
+                        "ID: " + disco.getId() +
+                                " | Título: " + disco.getTitulo() +
+                                " | Preço: R$ " + disco.getPrecoLocacao()
+                );
+
+                encontrou = true;
+            }
+        }
+
+        if (!encontrou) {
+            System.out.println("Nenhum disco disponível.");
+            return;
+        }
+
+        System.out.println("Digite o ID do disco:");
+
         Integer id = leitor.nextInt();
         leitor.nextLine();
 
@@ -156,7 +257,32 @@ public class Menu {
 
     public void devolverDisco() {
 
-        System.out.print("Digite o ID do disco: ");
+        System.out.println("DISCOS ALUGADOS");
+
+        List<Disco> discos = locadora.listarDiscos();
+
+        Boolean encontrou = false;
+
+        for (Disco disco : discos) {
+
+            if (!disco.getDisponivel()) {
+
+                System.out.println(
+                        "ID: " + disco.getId() +
+                                " | Título: " + disco.getTitulo()
+                );
+
+                encontrou = true;
+            }
+        }
+
+        if (!encontrou) {
+            System.out.println("Nenhum disco alugado.");
+            return;
+        }
+
+        System.out.println("Digite o ID do disco:");
+
         Integer id = leitor.nextInt();
         leitor.nextLine();
 

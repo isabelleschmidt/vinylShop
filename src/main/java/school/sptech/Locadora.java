@@ -1,66 +1,75 @@
 
 package school.sptech;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.ArrayList;
 
 public class Locadora {
 
     private String nome;
-    private List<Disco> discos;
+    private DiscoDAO discoDAO;
 
     public Locadora(String nome) {
         this.nome = nome;
-        this.discos = new ArrayList<>();
+        this.discoDAO = new DiscoDAO();
     }
 
     public void cadastrarDisco(Disco disco) {
-        discos.add(disco);
-        System.out.println("disco cadastrado com sucesso!");
-    }
 
-    public void listarDiscos() {
+        if (disco instanceof DiscoEspecial) {
 
-        if (discos.isEmpty()) {
-            System.out.println("nenhum disco cadastrado.");
+            DiscoEspecial especial = (DiscoEspecial) disco;
+
+            discoDAO.cadastrarDiscoEspecial(especial);
+
         } else {
-            for (Disco disco : discos) {
-                System.out.println(disco);
-                System.out.println("----------------------");
-            }
+
+            discoDAO.cadastrarDisco(disco);
         }
     }
 
-    public void buscarPorTitulo(String titulo) {
-
-        Boolean encontrado = false;
-
-        for (Disco disco : discos) {
-            if (disco.getTitulo().equalsIgnoreCase(titulo)) {
-                System.out.println(disco);
-                encontrado = true;
-            }
-        }
-
-        if (!encontrado) {
-            System.out.println("disco não encontrado.");
-        }
+    public List<Disco> listarDiscos() {
+        return discoDAO.listarDiscos();
     }
 
-    public void buscarPorArtista(String artista) {
+    public List<Disco> buscarPorTitulo(String titulo) {
 
-        Boolean encontrado = false;
+        List<Disco> encontrados = new ArrayList<>();
 
-        for (Disco disco : discos) {
-            if (disco.getArtista().equalsIgnoreCase(artista)) {
-                System.out.println(disco);
-                encontrado = true;
+        for (Disco disco : listarDiscos()) {
+
+            if (disco.getTitulo().toLowerCase()
+                    .contains(titulo.toLowerCase())) {
+
+                encontrados.add(disco);
             }
         }
 
-        if (!encontrado) {
-            System.out.println("nenhum disco encontrado.");
+        return encontrados;
+    }
+
+    public List<Disco> buscarPorArtista(String artista) {
+
+        List<Disco> encontrados = new ArrayList<>();
+
+        for (Disco disco : listarDiscos()) {
+
+            if (disco.getArtista().toLowerCase()
+                    .contains(artista.toLowerCase())) {
+
+                encontrados.add(disco);
+            }
         }
+
+        return encontrados;
+    }
+
+    public void alugarDisco(Integer id) {
+        discoDAO.alugarDisco(id);
+    }
+
+    public void devolverDisco(Integer id) {
+        discoDAO.devolverDisco(id);
     }
 
     public String getNome() {
@@ -70,49 +79,4 @@ public class Locadora {
     public void setNome(String nome) {
         this.nome = nome;
     }
-
-    public List<Disco> getDiscos() {
-        return discos;
-    }
-
-    public void alugarDisco(Integer id) {
-
-        for (Disco disco : discos) {
-
-            if (disco.getId().equals(id)) {
-
-                if (disco.getDisponivel()) {
-                    disco.setDisponivel(false);
-                    System.out.println("disco alugado com sucesso!");
-                } else {
-                    System.out.println("esse disco já está alugado.");
-                }
-
-                return;
-            }
-        }
-
-        System.out.println("disco não encontrado.");
-    }
-
-    public void devolverDisco(Integer id) {
-
-        for (Disco disco : discos) {
-
-            if (disco.getId().equals(id)) {
-
-                if (!disco.getDisponivel()) {
-                    disco.setDisponivel(true);
-                    System.out.println("disco devolvido com sucesso!");
-                } else {
-                    System.out.println("este disco já está disponível.");
-                }
-
-                return;
-            }
-        }
-
-        System.out.println("disco não encontrado.");
-    }
-
 }

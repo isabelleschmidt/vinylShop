@@ -45,12 +45,21 @@ public class DiscoDAO {
     }
     public List<Disco> listarDiscos() {
 
-        String sql = "SELECT * FROM disco";
+        String sql = "SELECT disco.* FROM disco " +
+                "LEFT JOIN disco_especial " +
+                "ON disco.id = disco_especial.id_disco " +
+                "WHERE disco_especial.id_disco IS NULL";
 
         List<Disco> discos = jdbcTemplate.query(
                 sql,
                 new BeanPropertyRowMapper<>(Disco.class)
         );
+
+        List<DiscoEspecial> especiais = listarDiscosEspeciais();
+
+        for (DiscoEspecial especial : especiais) {
+            discos.add(especial);
+        }
 
         return discos;
     }
@@ -130,5 +139,31 @@ public class DiscoDAO {
         );
 
         return discos;
+    }
+    public void alugarDisco(Integer id) {
+
+        String sql = "UPDATE disco SET disponivel = false " +
+                "WHERE id = ? AND disponivel = true";
+
+        Integer alterados = jdbcTemplate.update(sql, id);
+
+        if (alterados > 0) {
+            System.out.println("Disco alugado com sucesso!");
+        } else {
+            System.out.println("Disco indisponível ou não encontrado.");
+        }
+    }
+    public void devolverDisco(Integer id) {
+
+        String sql = "UPDATE disco SET disponivel = true " +
+                "WHERE id = ? AND disponivel = false";
+
+        Integer alterados = jdbcTemplate.update(sql, id);
+
+        if (alterados > 0) {
+            System.out.println("Disco devolvido com sucesso!");
+        } else {
+            System.out.println("Disco não encontrado ou já disponível.");
+        }
     }
 }
